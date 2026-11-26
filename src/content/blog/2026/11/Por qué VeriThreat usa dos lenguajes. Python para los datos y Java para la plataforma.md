@@ -54,7 +54,7 @@ Por eso, para la mayoría de aplicaciones web, como una tienda online, un gestor
 
 La clave está en que VeriThreat no es un solo tipo de software, sino dos con necesidades opuestas.
 
-**El primero es un problema de datos y de inteligencia artificial.** Cada hora hay que descargar seis fuentes públicas de amenazas, cada una con su formato, limpiarlas, unificarlas, cargarlas en la base de datos y calcular la severidad de cientos de miles de indicadores (eran 277.000 a finales de octubre). Antes de escribir una sola línea de la plataforma, pasé semanas explorando esos datos: midiendo cuánto se solapaban las fuentes, validando una muestra de 825 indicadores con VirusTotal para saber cuánto fiarme de cada una y entrenando un modelo que estima si un dominio parece malicioso por su forma.
+**El primero es un problema de datos y de inteligencia artificial.** Cada hora hay que descargar seis fuentes públicas de amenazas, cada una con su formato, limpiarlas, unificarlas, cargarlas en la base de datos y calcular la severidad de más de 345.000 indicadores. Antes de escribir una sola línea de la plataforma, pasé semanas explorando esos datos: midiendo cuánto se solapaban las fuentes, validando una muestra de 825 indicadores con VirusTotal para saber cuánto fiarme de cada una y entrenando un modelo que estima si un dominio parece malicioso por su forma.
 
 **El segundo es un problema de plataforma empresarial.** Hay que ofrecer una API segura a organizaciones distintas, autenticar a cada una con su clave, impedir que una se haga pasar por otra, guardar sus aportaciones con transacciones fiables y registrarlas en una red **Hyperledger Fabric**.
 

@@ -2,7 +2,7 @@
 title: "VeriThreat: Plataforma de Threat Intelligence con IA y Blockchain"
 description: "Plataforma para compartir indicadores de compromiso entre organizaciones, con un motor de IA que puntúa su riesgo de forma explicable, una API segura por organización, una blockchain permisionada que garantiza la procedencia y un dashboard para analistas."
 pubDate: "2026-10-19"
-updatedDate: "2026-11-17"
+updatedDate: "2026-11-26"
 heroImage: "/images/proyectos/projects.verithreat.webp"
 badge: "EN DESARROLLO"
 tags: [Python, Machine Learning, scikit-learn, PostgreSQL, Docker, Java, Spring Boot, Hyperledger Fabric, Blockchain, React, AI, Cyberseguridad, Threat Intelligence]
@@ -20,7 +20,7 @@ jsonLd:
     "name": "Jaime TL"
   }
   "datePublished": "2026-10-19"
-  "dateModified": "2026-11-17"
+  "dateModified": "2026-11-26"
   "programmingLanguage": [
     "Python",
     "Java",
@@ -34,6 +34,7 @@ jsonLd:
     "Modelo de IA (gradient boosting) que estima si un dominio es malicioso",
     "Severidad de 0 a 100 explicable para cada indicador",
     "API REST con autenticación por organización a través de un API Gateway",
+    "Búsqueda de indicadores con detección automática del tipo y de formatos desactivados (hxxp, [.])",
     "Registro inmutable de la procedencia de cada aportación en Hyperledger Fabric",
     "Dashboard para analistas que explica cada puntuación paso a paso"
   ]
@@ -113,7 +114,7 @@ Todo el stack es **open source** y se ejecuta en local, así que el proyecto se 
 | **4. Microservicios** | API de indicadores y API Gateway con autenticación por organización | ✅ Completada |
 | **5. Blockchain** | Red Hyperledger Fabric, chaincode y registro de las aportaciones | ✅ Completada |
 | **6. Dashboard** | Interfaz React para analistas | ✅ Completada |
-| **7. Pruebas y documentación** | Ampliar las pruebas, revisar los pesos y documentar la plataforma | ⏳ En curso |
+| **7. Pruebas y documentación** | Documentación técnica completa (hecha); ampliar las pruebas y revisar los pesos | ⏳ En curso |
 
 </div>
 
@@ -135,7 +136,7 @@ Evalué **más de quince fuentes abiertas** de Threat Intelligence con los mismo
 | **PhishTank** | Phishing verificado por la comunidad |
 | **TweetFeed** | Indicadores publicados por investigadores, con autor y enlace a la fuente |
 | **IPsum** | No aporta indicadores: indica en cuántas listas aparece cada IP, y sirve como señal de fiabilidad |
-| **Tranco** | Ranking de dominios populares, base de los ejemplos «no maliciosos» del modelo |
+| **Majestic Million** | Ranking de dominios populares, base de los ejemplos «no maliciosos» del modelo. Sustituyó a Tranco en noviembre porque permite el uso comercial |
 
 </div>
 
@@ -160,15 +161,17 @@ Estas tasas se convierten después en los **pesos de fiabilidad** de cada fuente
 
 ### 5.4 Base de datos e ingesta automática
 
-Los datos viven en **PostgreSQL** (en Docker). Un proceso de **ingesta horaria** descarga solo lo que corresponde según los términos de cada fuente, valida cada fichero antes de cargarlo y es **idempotente**: volver a cargar el mismo contenido no cambia nada. A finales de octubre la base de datos ya superaba los **277.000 indicadores**, todos con su puntuación de riesgo, y sigue creciendo cada hora.
+Los datos viven en **PostgreSQL** (en Docker). Un proceso de **ingesta horaria** descarga solo lo que corresponde según los términos de cada fuente, valida cada fichero antes de cargarlo y es **idempotente**: volver a cargar el mismo contenido no cambia nada. A finales de noviembre la base de datos reúne **casi 425.000 indicadores** y más de 430.000 observaciones, todos con su puntuación de riesgo, y sigue creciendo cada hora.
 
 ### 5.5 El modelo de IA
 
-Todas las fuentes contienen **solo amenazas**, así que lo primero fue decidir qué debía aprender el modelo. Elegí que distinga si un **dominio es malicioso o no**, usando como ejemplos «no maliciosos» los 50.000 dominios más populares de Tranco, depurados de servicios de doble uso (acortadores, almacenamiento en la nube, plataformas de subdominios…). Popular no es lo mismo que benigno: GitHub, por ejemplo, también aloja malware.
+Todas las fuentes contienen **solo amenazas**, así que lo primero fue decidir qué debía aprender el modelo. Elegí que distinga si un **dominio es malicioso o no**, usando como ejemplos «no maliciosos» los 50.000 dominios más populares de Majestic Million, depurados de servicios de doble uso (acortadores, almacenamiento en la nube, plataformas de subdominios…). Popular no es lo mismo que benigno: GitHub, por ejemplo, también aloja malware.
 
 Para evitar que el modelo «haga trampa», solo usa rasgos que se pueden calcular para cualquier dominio desconocido: longitud, entropía, proporción de dígitos, guiones, subdominios y TLD.
 
-Es un **gradient boosting** (`HistGradientBoostingClassifier` de scikit-learn) que obtiene una **PR-AUC de 0,81** y una **ROC-AUC de 0,89**. Lo importante es que **mantiene la misma calidad con los dominios más recientes**, que no había visto al entrenar.
+Es un **gradient boosting** (`HistGradientBoostingClassifier` de scikit-learn). La versión actual, entrenada en noviembre con más de 37.000 dominios maliciosos, obtiene una **PR-AUC de 0,87** y una **ROC-AUC de 0,88** evaluada con los dominios más recientes, que no había visto al entrenar. La PR-AUC no es comparable con la de la primera versión (0,81), porque ahora hay muchos más maliciosos en el conjunto de prueba; la ROC-AUC sí lo es, y se mantiene. Al cambiar Tranco por Majestic Million comparé los dos con los mismos datos: la diferencia quedó dentro de la variación normal entre ejecuciones.
+
+Las **aportaciones de las organizaciones no entrenan el modelo**. No están validadas, y si entrenaran el modelo, una sola organización podría sesgarlo para todas (envenenamiento). Sí cuentan en la severidad.
 
 ### 5.6 La severidad: un score de riesgo explicable
 
@@ -183,11 +186,15 @@ El modelo de IA es solo una pieza. La **severidad final**, de 0 a 100, combina:
 
 Cada componente se guarda por separado, de modo que **se puede explicar por qué un indicador tiene su puntuación**. Por ejemplo, una URL de phishing de PhishTank vista hace unas horas obtiene un 100, y una IP de mando y control reportada hace dos semanas un 97 gracias a que aparece en varias listas de IPsum.
 
+Los pesos están en un fichero de configuración, no en el código. En cada ejecución, la plataforma registra qué configuración aplicó, y cada puntuación indica con qué versión se calculó.
+
+Guardar el historial de cada puntuación tiene un coste: llegó a casi dos millones de filas, y leer la severidad actual era cada vez más lento. Ahora la puntuación vigente vive en su propia tabla, que la base de datos mantiene al día sola, y el historial antiguo se poda pasados 90 días (nunca la puntuación vigente). El panel general pasó de 1,6 s a 0,3 s, y el listado por categoría, de 1,4 s a 13 ms.
+
 ### 5.7 Microservicios y API Gateway
 
 La parte expuesta a las organizaciones está en **Java con Spring Boot** y se divide en dos servicios:
 
-- **Servicio de indicadores:** búsqueda de un IOC por su valor, listado priorizado por severidad con filtros por categoría y tipo, detalle con todas las observaciones y la puntuación desglosada, estadísticas para el dashboard y recepción de las aportaciones. Cada organización es una fuente más: lo que aporta entra en la severidad en la siguiente ejecución horaria, con una fiabilidad configurable.
+- **Servicio de indicadores:** búsqueda de un IOC por su valor (el tipo se deduce solo, y se aceptan los formatos «desactivados» de los informes, como `hxxp://evil[.]com`), listado priorizado por severidad con filtros por categoría y tipo, detalle con todas las observaciones y la puntuación desglosada, estadísticas para el dashboard y recepción de las aportaciones. Cada organización es una fuente más: lo que aporta entra en la severidad en la siguiente ejecución horaria, con una fiabilidad configurable.
 - **API Gateway:** la única puerta de entrada. Cada organización tiene una **clave de API de 192 bits** de la que la base de datos solo guarda su hash, y que se puede revocar. El Gateway descarta lo que el cliente diga sobre su identidad, fija la organización real a partir de la clave y añade un secreto que el servicio interno exige, así que nadie puede saltárselo para hacerse pasar por otra organización.
 
 Python y Java normalizan los valores (mayúsculas, puntos finales, IPv6…) exactamente igual, y lo garantizan **35 casos de prueba compartidos** que ejecutan los dos lenguajes. Los tests de integración usan una base de datos PostgreSQL real (Testcontainers).
@@ -204,12 +211,13 @@ Hay una simplificación propia de un proyecto de este tamaño: el servicio firma
 
 ### 5.9 Dashboard para analistas
 
-El dashboard, en **React con Recharts y Tailwind**, usa la misma API que cualquier otro cliente, a través del Gateway. La clave de API la añade el servidor, así que **el navegador nunca la ve**. Tiene cuatro vistas:
+El dashboard, en **React con Recharts y Tailwind**, usa la misma API que cualquier otro cliente, a través del Gateway. La clave de API la añade el servidor, así que **el navegador nunca la ve**. Tiene cinco vistas:
 
 - **Panel general:** cifras clave, severidad por categoría y tipo, distribución de la severidad, frescura de cada fuente y estado de los registros en blockchain.
-- **Indicadores:** búsqueda por valor y listado priorizado con filtros.
+- **Indicadores:** búsqueda por valor con tipo automático y listado priorizado con filtros. Si una URL no está pero su dominio o su IP sí, la búsqueda lo indica.
 - **Detalle:** rehace la cuenta de la severidad paso a paso (fiabilidad y decaimiento de cada fuente, evidencia combinada, modelo y regla de disputado) y comprueba que da el mismo resultado que el guardado. Muestra también cada observación, su registro en la cadena y el historial de la puntuación.
 - **Aportar un IOC:** formulario con las mismas comprobaciones que el servicio, que muestra el valor normalizado, la huella que irá a la cadena y el estado del registro.
+- **Configuración:** los pesos y ajustes vigentes, en solo lectura. Editarlos desde la interfaz exige antes usuarios, roles y un registro de cada cambio.
 
 ---
 
@@ -218,7 +226,7 @@ El dashboard, en **React con Recharts y Tailwind**, usa la misma API que cualqui
 - Ampliar las **pruebas automáticas** de la parte de Python (fórmula de severidad y lectura de cada fuente).
 - Revisar la distribución de la severidad con más semanas de ingesta y **justificar cada peso**.
 - Preparar una **demo reproducible** que levante toda la plataforma con un solo comando.
-- Completar la **documentación técnica** de cada pieza.
+- Añadir **usuarios y roles** para los analistas y, después, un panel para editar la configuración con registro de cambios.
 - Permitir que los analistas marquen **falsos positivos** y usar esas marcas para reentrenar el modelo.
 - **Reentrenar el modelo** periódicamente y activar una versión nueva solo si no empeora.
 
