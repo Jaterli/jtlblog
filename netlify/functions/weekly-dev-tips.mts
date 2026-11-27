@@ -1,4 +1,4 @@
-// Función programada: genera cada día un JSON con tips relevantes de desarrollo web
+// Función programada: genera cada semana un JSON con tips relevantes de desarrollo web
 import type { Config } from '@netlify/functions'
 import { fetchFeedItems, generateTips, saveTips } from '../lib/devTips.ts'
 
