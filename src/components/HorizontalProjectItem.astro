@@ -65,7 +65,7 @@ const updatedObj = updatedDate && dayjs(updatedDate).isAfter(dateObj) ? dayjs(up
         <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-base-300/60">
           {tags.map((tag: string) => (
             <a
-              href={`/proyectos/tag/${tag.toLowerCase()}`}
+              href={`/proyectos/tag/${tag.toLowerCase()}/`}
               class="font-mono text-xs px-2.5 py-1 rounded-md bg-base-100/70 border border-base-300/60 text-base-content/70 hover:text-base-content hover:border-primary/40 transition-colors"
             >
               {tag}
