@@ -1,18 +1,24 @@
 import rss from "@astrojs/rss";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../types/config";
 import { getCollection } from "astro:content";
+import { getPostUrl } from "@lib/getPostUrl";
 
-export async function get(context) {
+export async function GET(context) {
   const blog = await getCollection("blog");
+  // Del más reciente al más antiguo
+  const posts = blog.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
   return rss({
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    site: import.meta.env.SITE,
-    items: blog.map((post) => ({
+    title: "Jaime TL · Blog de Desarrollo Web, IA y Blockchain",
+    description:
+      "Experiencias en desarrollo web full stack, agentes de IA, blockchain, tutoriales prácticos, certificaciones y reflexiones sobre tecnología.",
+    site: context.site,
+    items: posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.pubDate,
       description: post.data.description,
-      link: `/blog/${post.id}/`,
+      link: getPostUrl(post.id),
+      categories: post.data.tags,
     })),
+    customData: "<language>es-ES</language>",
   });
 }
