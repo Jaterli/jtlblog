@@ -67,7 +67,7 @@ Además, desde el resumen del carrito, el usuario puede **aumentar o disminuir l
 
 ## Sistema de pagos y listener blockchain: más robustos y seguros
 
-Ya había mejorado el listener en una versión anterior (puedes leer el post completo [aquí](/blog/posts/2025/05/evolucion-del-listener-de-pagos-blockchain)), pero esta vez fui un paso más allá, modificando tanto el flujo de pagos como el listener.
+Ya había mejorado el listener en una versión anterior (puedes leer el post completo [aquí](/blog/posts/2025/05/evolucion-del-listener-de-pagos-blockchain/)), pero esta vez fui un paso más allá, modificando tanto el flujo de pagos como el listener.
 
 ### El problema original
 
