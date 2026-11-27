@@ -35,7 +35,7 @@ export default defineConfig({
   }), ...(isGithubPages ? [forceStatic] : []) ],
   // La antigua página de servicios se sustituyó por la de capacidades
   redirects: {
-    '/servicios': '/capacidades',
+    '/servicios': '/capacidades/',
   },
   output: "static", // El sitio se construye como estático por defecto
   adapter: isGithubPages ? undefined : netlify(), // Adaptador de Netlify para funciones serverless
