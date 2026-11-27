@@ -1,8 +1,15 @@
 /**
+ * Añade la barra final a una ruta (como la sirve el hosting), evitando una redirección 301.
+ */
+export function withTrailingSlash(path: string): string {
+  return path.endsWith("/") ? path : `${path}/`;
+}
+
+/**
  * Genera la URL de una página dada su número y la ruta base.
  */
 export function pageUrl(n: number, basePath: string): string {
-  return n === 1 ? basePath : `${basePath}/${n}`;
+  return withTrailingSlash(n === 1 ? basePath : `${basePath}/${n}`);
 }
 
 /**

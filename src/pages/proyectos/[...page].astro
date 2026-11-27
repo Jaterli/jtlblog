@@ -4,7 +4,7 @@ import HorizontalProjectItem from "@components/HorizontalProjectItem.astro";
 import { Icon } from "astro-icon/components";
 import { getCollection } from "astro:content";
 import { getProjectUrl } from "@lib/getProjectUrl";
-import { pageUrl, getPageNumbers } from "@lib/pagination";
+import { pageUrl, getPageNumbers, withTrailingSlash } from "@lib/pagination";
 
 export async function getStaticPaths({ paginate }: { paginate: any }) {
   const items = await getCollection("projects");
@@ -251,7 +251,7 @@ const pageNumbers =
           <li>
             {page.url.prev ? (
               <a
-                href={page.url.prev+"#projects-list"}
+                href={withTrailingSlash(page.url.prev)+"#projects-list"}
                 class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-base-300/60 bg-base-200/40 text-base-content/70 hover:bg-base-200 hover:border-primary/40 hover:text-primary transition-colors"
                 aria-label="Página anterior"
               >
@@ -294,7 +294,7 @@ const pageNumbers =
           <li>
             {page.url.next ? (
               <a
-                href={page.url.next+"#projects-list"}
+                href={withTrailingSlash(page.url.next)+"#projects-list"}
                 class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-base-300/60 bg-base-200/40 text-base-content/70 hover:bg-base-200 hover:border-primary/40 hover:text-primary transition-colors"
                 aria-label="Página siguiente"
               >
