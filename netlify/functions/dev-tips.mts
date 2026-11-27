@@ -1,4 +1,4 @@
-// Endpoint público que sirve el JSON de tips diarios (o el de una fecha concreta con ?date=AAAA-MM-DD)
+// Endpoint público que sirve el JSON de tips semanales (o el de una fecha concreta con ?date=AAAA-MM-DD)
 import type { Config } from '@netlify/functions'
 import { getStore } from '@netlify/blobs'
 import { LATEST_KEY, TIPS_STORE } from '../lib/devTips.ts'

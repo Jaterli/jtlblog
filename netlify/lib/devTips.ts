@@ -1,4 +1,4 @@
-// Utilidades compartidas para generar y guardar los tips diarios de desarrollo web.
+// Utilidades compartidas para generar y guardar los tips semanales de desarrollo web.
 import Anthropic from '@anthropic-ai/sdk'
 import { getStore } from '@netlify/blobs'
 
@@ -14,7 +14,7 @@ const FEEDS = [
   { source: 'GitHub Blog', url: 'https://github.blog/feed/' },
   { source: 'CoinDesk', url: 'https://www.coindesk.com/arc/outboundfeeds/rss/' },
   { source: 'Angular Blog', url: 'https://blog.angular.dev/feed/' },
-  { source: 'r/reactjs', url: 'https://www.reddit.com/r/css.rss/' },
+  { source: 'React Blog', url: 'https://react.dev/rss.xml' },
   { source: 'Chrome for Developers', url: 'https://developer.chrome.com/static/blog/feed.xml' },
 ]
 
@@ -137,5 +137,7 @@ export const saveTips = async (tips: DevTip[]): Promise<DevTipsDocument> => {
   }
   const store = getStore(TIPS_STORE)
   await store.setJSON(LATEST_KEY, doc)
+  // Copia histórica por fecha (UTC), que sirve el endpoint con ?date=AAAA-MM-DD
+  await store.setJSON(`history/${now.toISOString().slice(0, 10)}`, doc)
   return doc
 }
