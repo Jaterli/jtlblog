@@ -3,7 +3,7 @@ draft: false
 title: "Cómo uso la inteligencia artificial en Is BTC Cheap?"
 description: "La IA en Is BTC Cheap? no decide si Bitcoin está barato o caro: selecciona y traduce noticias, traduce la agenda económica y redacta un análisis diario del precio que valido antes de publicarlo. Así lo he diseñado, qué modelos uso y cuánto cuesta."
 pubDate: "2026-10-31"
-updatedDate: "2026-11-10"
+updatedDate: "2026-12-03"
 heroImage: "/images/proyectos/projects.isbtccheap.png"
 category: "Desarrollo Web"
 tags: [Inteligencia Artificial, LLM, Bitcoin, Python, Claude Code, Gemini, DigitalOcean]
@@ -19,7 +19,7 @@ jsonLd:
         "name": "Jaime TL"
       },
       "datePublished": "2026-10-31T00:00:00+01:00",
-      "dateModified": "2026-11-10T00:00:00+01:00",
+      "dateModified": "2026-12-03T00:00:00+01:00",
       "image": "https://jaterli.com/images/proyectos/projects.isbtccheap.png",
       "mainEntityOfPage": {
         "@type": "WebPage",
@@ -49,7 +49,7 @@ Un modelo de lenguaje no ofrece esas garantías. Por eso la parte central del pr
 
 ## 1. Noticias: clasificar, eliminar duplicados y traducir
 
-La web muestra las **10 noticias que más pueden mover el precio de Bitcoin** en las últimas 48 horas. Cada 15 minutos mientras las bolsas están abiertas (y cada hora el resto del tiempo), un script lee los feeds RSS de seis medios (Cointelegraph, CoinDesk, Investing.com, CNBC, BBC y la Reserva Federal) y la IA hace tres tareas, **cada una en su propia llamada**:
+La web muestra las **10 noticias que más pueden mover el precio de Bitcoin** en las últimas 48 horas. Cada 15 minutos mientras las bolsas están abiertas (y cada hora el resto del tiempo), un script lee los feeds RSS de seis medios (Cointelegraph, CoinDesk, Investing.com, MarketWatch, BBC y la Reserva Federal) y la IA hace tres tareas, **cada una en su propia llamada**:
 
 1. **Clasificar:** asigna a cada titular una categoría (macro, geopolítica, flujos, cripto…) y un **impacto de 0 a 10** según cuánto puede mover el precio en horas o días.
 2. **Eliminar duplicados:** cuando varios medios cuentan el mismo hecho, los agrupa y se queda con uno. Solo se hace cuando entra un titular que puede llegar a publicarse.
@@ -58,7 +58,7 @@ La web muestra las **10 noticias que más pueden mover el precio de Bitcoin** en
 Algunas decisiones de diseño:
 
 * **Una tarea por llamada.** Con modelos abiertos, pedirlo todo a la vez daba resultados menos fiables. Separado, cada respuesta es más sencilla y más fácil de validar. Además, cada tarea puede usar el modelo que mejor la hace: para los duplicados, **Gemini 3.5 Flash** fue el más fiable en mis pruebas (agrupa los casos claros sin juntar hechos distintos), y además es gratuito.
-* **Menos fuentes, mejor elegidas.** Medí entre qué medios se repetían las noticias y retiré dos feeds (Decrypt y la sección de bolsa de Investing.com): la mayoría de lo que publicaban ya lo contaba otro medio, y nada de lo que solo traían ellos tenía un impacto alto.
+* **Menos fuentes, mejor elegidas.** Medí entre qué medios se repetían las noticias y retiré dos feeds (Decrypt y la sección de bolsa de Investing.com): la mayoría de lo que publicaban ya lo contaba otro medio, y nada de lo que solo traían ellos tenía un impacto alto. Y cuando CNBC empezó a bloquear las peticiones del servidor, lo sustituí por MarketWatch, que cubre lo mismo: cómo cierra la bolsa de EE. UU. y por qué.
 * **No pagar dos veces por lo mismo.** Cada titular clasificado se recuerda durante 7 días, así que solo se envían al modelo los nuevos. Y la traducción solo se paga para las 10 que se publican.
 * **Salidas estructuradas.** Cada llamada exige una respuesta JSON con un esquema estricto, así que el script recibe siempre datos con el formato esperado, no texto libre que interpretar.
 * **El impacto se diluye.** La prioridad de cada noticia es su impacto menos su antigüedad: una noticia de hace dos días, por importante que fuera, deja sitio a las nuevas.
@@ -69,14 +69,20 @@ La **agenda económica** de la semana (datos de empleo, inflación, decisiones d
 
 ## 2. El análisis diario del precio
 
-La funcionalidad más reciente es la página de **[Análisis](https://isbtccheap.com/analisis/)**: un análisis breve de la situación de Bitcoin que se genera de lunes a viernes a las 10:00 y a las 17:00, los sábados a las 12:00 y los domingos a las 18:00 (hora de Madrid). Incluye:
+La página de **[Análisis](https://isbtccheap.com/analisis/)** publica un análisis breve de la situación de Bitcoin de lunes a sábado a las 12:00 y los domingos a las 18:00 (hora de Madrid). Incluye:
 
 * Un **resumen** de la situación y las claves que están moviendo el precio.
-* De **1 a 3 zonas de soporte y de resistencia**, con su fuerza.
+* **Hasta 2 zonas de soporte y 2 de resistencia**.
 * El **sesgo** del mercado y la confianza en él.
 * **Lo más probable en las próximas horas y en 1-2 días**, con su precio objetivo y el precio que invalidaría ese escenario, más un **escenario alternativo**.
 
 La web dibuja todo esto sobre el gráfico de velas: las zonas como bandas de color y los escenarios como flechas.
+
+Además, cada lunes, con la vela semanal ya cerrada, el modelo revisa la **tendencia de fondo** de semanas y meses, con la liquidez de los bancos centrales y los tipos como contexto. El análisis diario la recibe y no la reescribe: un movimiento de pocas horas no cambia la tendencia de fondo. Solo se revisa antes si un cierre diario supera uno de los niveles que la invalidan.
+
+### Dos llamadas: analizar y redactar
+
+El análisis se hace en **dos pasos**. Primero, el modelo produce los datos: zonas, sesgo, escenarios y precios. Ese resultado pasa los controles de los que hablo más abajo, que pueden recortar una zona o descartar un escenario. Después, en una segunda llamada, otro modelo redacta los textos en español e inglés **a partir del análisis ya validado**. Así el texto nunca contradice lo que se dibuja en el gráfico, y cada llamada se concentra en una sola tarea.
 
 ### Qué recibe el modelo
 
@@ -88,11 +94,14 @@ Aquí tomé una decisión importante: **el modelo recibe datos en bruto, nunca m
 * El Fear & Greed Index y los flujos de los ETF de las últimas 20 sesiones.
 * **Las pérdidas de los holders de corto plazo** (quienes compraron en los últimos meses), de [Bitview](https://bitview.space/): cuánto pierden sobre el papel y cuánto han vendido con pérdidas en las últimas 24 horas, comparado con su media de 90 días y con los últimos 4 años, y el SOPR (si quienes venden lo hacen con ganancias o con pérdidas). Cuando estos compradores recientes venden en masa con pérdidas suele haber una capitulación, y con estos datos el modelo puede detectarla.
 * **Lo que espera el mercado de la Reserva Federal**: las probabilidades de cada decisión de tipos en las dos próximas reuniones, según los mercados de predicción de [Kalshi](https://kalshi.com/), y cuánto han cambiado en 24 horas y en 7 días. Lo que mueve el precio no es tanto la decisión como el cambio en lo que se espera de ella.
+* **El pánico en la bolsa**: el VIX, el índice de volatilidad de Wall Street.
 * Los **titulares de impacto medio y alto** de las últimas 48 horas, que ya clasifica el sistema de noticias.
 * La **agenda económica de la semana**, con la previsión y el dato real cuando ya se ha publicado.
 * La fecha y la hora, y si la bolsa de EE. UU. está abierta.
 
 Con eso, **el análisis es suyo**: el modelo decide qué factores pesan más.
+
+Hay una excepción, y es a propósito: **la capitulación ya le llega clasificada**. En un análisis de noviembre, el modelo habló de "plena capitulación" porque las pérdidas eran altas, aunque los compradores recientes apenas vendían por debajo de su precio de compra. Ahora el sistema aplica la misma regla que la web (con su backtest) y le dice si hay capitulación y de qué nivel, para que no la exagere ni la invente. No es una conclusión sobre el mercado, sino una clasificación de un dato que el modelo interpretaba mal.
 
 ### Que justifique cada nivel
 
@@ -136,14 +145,23 @@ Probé varios modelos con exactamente los mismos datos y comparé sus respuestas
 
 La comparación me enseñó que no basta con elegir "el mejor modelo" en abstracto: hay que **probarlos con tus datos y tu tarea**. Fue así como detecté, por ejemplo, que algunos proponían un escenario alternativo en la misma dirección que el principal, y añadí la validación correspondiente.
 
+### Medir cuánto acierta, frente al azar
+
+Cada análisis queda registrado, y un script mide después qué pasó: si el precio llegó al objetivo antes que a la invalidación y si las zonas aguantaron. Siempre **frente al azar**, porque con un objetivo cerca y una invalidación lejos se acierta a menudo sin saber nada. Con los primeros 74 análisis, el resultado fue humilde y útil:
+
+* **El escenario de las próximas horas acertaba casi como el azar** (55 % frente a 53 %). En muchos casos el precio no llegaba ni al objetivo ni a la invalidación, y el modelo nunca elegía "lateral", aunque a menudo lo era. Además, entre dos análisis seguidos con el precio casi igual, a veces cambiaba de dirección.
+* **Las terceras zonas de soporte y resistencia casi nunca se alcanzaban** (63 de 79), y cuando se alcanzaban aguantaban menos. Por eso ahora el análisis da como mucho dos por lado.
+
+Para corregir lo primero sin arriesgar lo publicado, uso un **análisis "en sombra"**: tras cada análisis, el mismo modelo hace otro con dos reglas nuevas (puede elegir "lateral" con su rango, y recibe su análisis anterior para no cambiar de opinión sin motivo). Ese segundo análisis no se publica; solo se registra para comparar su acierto con el publicado. Solo si demuestra ser mejor, pasará a ser el oficial.
+
 ---
 
 ## Cuánto cuesta
 
 Uno de mis objetivos era que el proyecto fuera **sostenible con un coste mínimo**:
 
-* **Noticias y agenda:** 1-2 $ al mes.
-* **Análisis diario:** unos 0,50 $ al mes.
+* **Noticias y agenda:** menos de 1 $ al mes, porque la tarea que más texto procesa, la de los duplicados, va con el nivel gratuito de Gemini.
+* **Análisis diario y revisión semanal:** unos 0,50 $ al mes.
 * **Gemini**, para los duplicados y como respaldo del análisis, dentro de su nivel gratuito.
 
 Menos de lo que cuesta un café al mes por toda la IA de la plataforma.
@@ -178,6 +196,7 @@ La IA en Is BTC Cheap? cumple tres funciones concretas: **filtrar el ruido** de 
 * La IA se usa **solo donde aporta valor** que un algoritmo clásico no da.
 * Recibe **datos en bruto y no conclusiones**, para que su análisis sea independiente.
 * **Nada se publica sin validar**, y si un modelo falla hay respaldo.
-* Todo funciona por **menos de 3 $ al mes**.
+* **Se mide cuánto acierta, frente al azar**, y los cambios se prueban en sombra antes de publicarlos.
+* Todo funciona por **menos de 2 $ al mes**.
 
 Si te interesa ver el resultado, pásate por **[isbtccheap.com/analisis](https://isbtccheap.com/analisis/)**. Y si tienes ideas para mejorarlo, me encantará leerlas.
