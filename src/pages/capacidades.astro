@@ -33,17 +33,19 @@ const capabilities = [
     title: "Backend, APIs & Datos",
     icon: "mdi:server",
     description:
-      "APIs REST seguras y bases de datos bien diseñadas, con criterio para elegir la tecnología adecuada y migrar entre ellas cuando conviene.",
+      "APIs REST seguras, microservicios y bases de datos bien diseñadas, con criterio para elegir la tecnología adecuada y migrar entre ellas cuando conviene.",
     points: [
-      "APIs RESTful con Django REST Framework y Go (Gin).",
+      "APIs RESTful con Django REST Framework, Spring Boot y Go (Gin), incluida la migración completa de un backend de Go a Django.",
+      "Microservicios en Java con un API Gateway que autentica a cada organización.",
       "Autenticación JWT en cookies HttpOnly, roles y permisos.",
-      "Modelado y optimización de consultas en PostgreSQL y MySQL.",
-      "Migración completa de un backend de Go a Django."
+      "Pipelines de datos en Python y pandas, con backtests reproducibles.",
+      "Modelado y optimización de consultas en PostgreSQL y MySQL."
     ],
-    techs: ["Python", "Django", "DRF", "Go", "Gin", "PHP", "PostgreSQL", "MySQL", "Django ORM"],
+    techs: ["Python", "Django", "DRF", "Java", "Spring Boot", "Go", "Gin", "PHP", "pandas", "PostgreSQL", "MySQL", "Django ORM"],
     evidence: [
       { label: "AnGoTest: migración de Go a Django", href: "/proyectos/entry/2026/angotest-migracion-de-go-a-django-un-salto-en-productividad-y-escalabilidad/" },
-      { label: "Plataforma de gestión para traductores con React y Django", href: "/proyectos/entry/2025/plataforma-de-gestion-para-traductores-con-react-y-django/" },
+      { label: "Por qué VeriThreat usa dos lenguajes: Python y Java", href: "/blog/posts/2026/11/por-que-verithreat-usa-dos-lenguajes-python-para-los-datos-y-java-para-la-plataforma/" },
+      { label: "Is BTC Cheap?: pipeline de datos y backtests en Python", href: "/proyectos/entry/2026/is-btc-cheap-un-indice-para-saber-si-bitcoin-esta-barato-o-caro/" },
       { label: "Exponential Backoff para sistemas resilientes", href: "/blog/posts/2025/05/exponential-backoff---un-patron-esencial-para-sistemas-resilientes/" },
       { label: "Certificado de Django Avanzado", href: "/blog/posts/2026/09/consegui-el-certificado-de-django-avanzado/" }
     ]
@@ -53,16 +55,18 @@ const capabilities = [
     title: "Blockchain & Web3",
     icon: "mdi:ethereum",
     description:
-      "Integración de pagos on-chain y autenticación descentralizada en aplicaciones web convencionales, además de contratos inteligentes en Solidity.",
+      "Integración de pagos on-chain y autenticación descentralizada en aplicaciones web convencionales, contratos inteligentes en Solidity y redes permisionadas para entornos empresariales.",
     points: [
       "Conexión con wallets (MetaMask) desde React con Wagmi y Viem.",
       "Autenticación por firma criptográfica (EIP-4361) con nonces de un solo uso.",
       "Listeners de eventos on-chain resilientes para confirmar pagos automáticamente.",
+      "Red permisionada Hyperledger Fabric con chaincode que registra la procedencia de los datos.",
       "Smart contracts ERC-20 en Solidity sobre OpenZeppelin."
     ],
-    techs: ["Solidity", "Wagmi", "Viem", "MetaMask", "ERC-20", "EIP-4361", "OpenZeppelin"],
+    techs: ["Solidity", "Hyperledger Fabric", "Wagmi", "Viem", "MetaMask", "ERC-20", "EIP-4361", "OpenZeppelin"],
     evidence: [
       { label: "EasyCryptoBuy: e-commerce con pagos blockchain", href: "/proyectos/entry/2025/comercio-electronico-con-pagos-blockchain/" },
+      { label: "VeriThreat: procedencia de datos con Hyperledger Fabric (en evolución)", href: "/proyectos/entry/2026/verithreat-plataforma-de-threat-intelligence-con-ia-y-blockchain/" },
       { label: "Sistema de autenticación seguro para pagos on-chain", href: "/blog/posts/2025/05/sistema-de-autenticacion-seguro-para-pagos-on-chain/" },
       { label: "Evolución del listener de pagos blockchain", href: "/blog/posts/2025/05/evolucion-del-listener-de-pagos-blockchain/" },
       { label: "Token ERC-20 con mint, burn y límite de suministro", href: "/proyectos/entry/2024/token-erc-20-con-mint-burn-y-un-limite-de-suministro/" }
@@ -73,17 +77,19 @@ const capabilities = [
     title: "Inteligencia Artificial",
     icon: "mdi:robot-outline",
     description:
-      "Integración de modelos de lenguaje y de machine learning en aplicaciones reales, con control de uso y resultados explicables.",
+      "Integración de modelos de lenguaje y de machine learning en aplicaciones reales, con control de uso y coste, y resultados validados y explicables.",
     points: [
-      "Generación de contenido con LLMs (Llama, Mistral) a través de la API de Groq.",
-      "Control de cuotas de uso de IA por usuario.",
+      "Integración de LLMs (Llama y Mistral vía Groq, GLM, Gemini y Claude) con salidas JSON estructuradas y validadas.",
+      "Modelos de respaldo y comparación de modelos con datos reales antes de elegir uno.",
+      "Control de cuotas y costes de uso de IA.",
       "Modelos de clasificación con scikit-learn (gradient boosting) y puntuación de riesgo explicable.",
-      "Arquitectura de agentes de IA y protocolo MCP."
+      "Agentes de IA, protocolo MCP y RAG; desarrollo asistido con Claude Code."
     ],
-    techs: ["Groq API", "Llama", "Mistral", "scikit-learn", "Python", "Agentes IA", "MCP"],
+    techs: ["Groq API", "Llama", "Mistral", "GLM", "Gemini", "Claude API", "scikit-learn", "Python", "Agentes IA", "MCP", "Claude Code"],
     evidence: [
+      { label: "Cómo uso la inteligencia artificial en Is BTC Cheap?", href: "/blog/posts/2026/10/como-uso-la-inteligencia-artificial-en-is-btc-cheap/" },
       { label: "AnGoTest: generación de tests con IA", href: "/proyectos/entry/2026/angotest-plataforma-completa-de-tests-online-con-django-angular-e-ia/" },
-      { label: "VeriThreat: Threat Intelligence con IA (en desarrollo)", href: "/proyectos/entry/2026/verithreat-plataforma-de-threat-intelligence-con-ia-y-blockchain/" },
+      { label: "VeriThreat: puntuación de riesgo explicable con IA (en evolución)", href: "/proyectos/entry/2026/verithreat-plataforma-de-threat-intelligence-con-ia-y-blockchain/" },
       { label: "Certificado de Agent Harness", href: "/blog/posts/2026/06/consegui-el-certificado-de-agent-harness/" }
     ]
   },
@@ -95,12 +101,14 @@ const capabilities = [
       "Llevo las aplicaciones hasta producción y las mantengo seguras: contenedores, servidores Linux, HTTPS y buenas prácticas frente a ataques web.",
     points: [
       "Dockerización de aplicaciones multiservicio con Docker Compose.",
-      "Despliegue en VPS con Nginx, Gunicorn, HTTPS (Let's Encrypt) y copias con pg_dump.",
-      "Protección frente a XSS, CSRF, inyección SQL y clickjacking.",
-      "Automatización con GitHub Actions y tareas cron."
+      "Despliegue en VPS con Nginx como reverse proxy, Gunicorn, HTTPS (Let's Encrypt) y copias con pg_dump.",
+      "Pipelines CI/CD con GitHub Actions encadenados (generación de datos, build y despliegue) y tareas cron.",
+      "Funciones serverless programadas en Netlify.",
+      "Protección frente a XSS, CSRF, inyección SQL y clickjacking."
     ],
-    techs: ["Docker", "Nginx", "Gunicorn", "Linux", "DigitalOcean", "GitHub Actions", "Let's Encrypt"],
+    techs: ["Docker", "Nginx", "Gunicorn", "Linux", "DigitalOcean", "GitHub Actions", "Netlify", "Let's Encrypt"],
     evidence: [
+      { label: "Is BTC Cheap?: Docker, Nginx y automatización en producción", href: "/proyectos/entry/2026/is-btc-cheap-un-indice-para-saber-si-bitcoin-esta-barato-o-caro/" },
       { label: "Guía de despliegue: Django + React + Nginx + Gunicorn", href: "/blog/posts/2025/08/guia-de-despliegue-en-produccion-django--react-vite--nginx--gunicorn/" },
       { label: "De localStorage a cookies HttpOnly en AnGoTest", href: "/blog/posts/2026/01/de-localstorage-a-cookies-httponly-mejorando-la-seguridad-en-angotest/" },
       { label: "GitHub Action para generar gráficas automáticamente", href: "/proyectos/entry/2024/github-action-para-generar-graficas-automaticamente/" },
@@ -130,12 +138,12 @@ const capabilities = [
 ];
 
 const skillCategories = [
-  { category: "Lenguajes", icon: "mdi:code-tags", skills: ["Python", "JavaScript", "TypeScript", "Go", "PHP", "Solidity", "SQL"] },
+  { category: "Lenguajes", icon: "mdi:code-tags", skills: ["Python", "JavaScript", "TypeScript", "Java", "Go", "PHP", "Solidity", "SQL"] },
   { category: "Frontend & UI", icon: "mdi:monitor-dashboard", skills: ["Angular", "React", "Vue.js", "Astro", "Tailwind CSS", "SASS", "Bootstrap", "Chakra UI", "HTML5 / CSS3"] },
-  { category: "Backend & Datos", icon: "mdi:database", skills: ["Django", "Django REST Framework", "Gin", "PostgreSQL", "MySQL", "Django ORM", "SQLAlchemy"] },
-  { category: "Blockchain & Web3", icon: "mdi:ethereum", skills: ["Smart Contracts", "Wagmi", "Viem", "MetaMask", "OpenZeppelin", "ERC-20", "EIP-4361 (SIWE)"] },
-  { category: "Inteligencia Artificial", icon: "mdi:robot-outline", skills: ["Groq API", "Llama / Mistral", "scikit-learn", "Agentes IA", "MCP"] },
-  { category: "DevOps & Herramientas", icon: "mdi:wrench-outline", skills: ["Docker", "Nginx", "Linux (Bash, Cron)", "Git & GitHub", "GitHub Actions", "Figma", "WordPress", "SEO técnico (JSON-LD)"] }
+  { category: "Backend & Datos", icon: "mdi:database", skills: ["Django", "Django REST Framework", "Spring Boot", "Gin", "PostgreSQL", "MySQL", "Django ORM", "SQLAlchemy", "pandas"] },
+  { category: "Blockchain & Web3", icon: "mdi:ethereum", skills: ["Smart Contracts", "Hyperledger Fabric", "Wagmi", "Viem", "MetaMask", "OpenZeppelin", "ERC-20", "EIP-4361 (SIWE)"] },
+  { category: "Inteligencia Artificial", icon: "mdi:robot-outline", skills: ["Groq API", "Llama / Mistral", "GLM", "Gemini", "Claude API", "scikit-learn", "Agentes IA", "MCP", "RAG", "Claude Code"] },
+  { category: "DevOps & Herramientas", icon: "mdi:wrench-outline", skills: ["Docker", "Nginx", "Linux (Bash, Cron)", "Git & GitHub", "GitHub Actions (CI/CD)", "Netlify", "Figma", "WordPress", "SEO técnico (JSON-LD)"] }
 ];
 
 const workSteps = [
@@ -425,10 +433,10 @@ const workSteps = [
         "jobTitle": "Desarrollador Full Stack, IA y Blockchain",
         "knowsAbout": [
           "Desarrollo Frontend", "Angular", "React", "TypeScript",
-          "Django", "Go", "APIs REST", "PostgreSQL",
-          "Solidity", "Web3", "Smart Contracts",
-          "Inteligencia Artificial", "Machine Learning",
-          "Docker", "Seguridad Web", "Análisis Funcional", "Gestión de Proyectos"
+          "Django", "Java", "Spring Boot", "Go", "APIs REST", "Microservicios", "PostgreSQL",
+          "Solidity", "Web3", "Smart Contracts", "Hyperledger Fabric",
+          "Inteligencia Artificial", "LLMs", "Machine Learning", "Análisis de Datos",
+          "Docker", "CI/CD", "Seguridad Web", "Análisis Funcional", "Gestión de Proyectos"
         ]
       }
     }
