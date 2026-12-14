@@ -1,0 +1,31 @@
+name: Comprobar webs en producción
+
+# Comprueba una vez a la semana que responden todas las URLs de src/data/liveProjects.json
+# (sección "En producción"). Si alguna falla, el workflow termina en error y GitHub avisa por email.
+
+on:
+  schedule:
+    - cron: '0 8 * * 1' # Todos los lunes a las 08:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-urls:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Paso 1: Checkout (obtener el código del repositorio)
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Paso 2: Configurar Node.js (el script no necesita dependencias)
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+
+      # Paso 3: Comprobar las URLs
+      - name: Check live project URLs
+        run: node ./utils/checkLiveProjects.mjs
