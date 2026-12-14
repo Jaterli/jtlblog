@@ -1,0 +1,98 @@
+{
+  "groups": [
+    {
+      "id": "plataformas",
+      "title": "Plataformas propias",
+      "description": "Productos que he ideado, desarrollado y mantengo en producción",
+      "icon": "mdi:rocket-launch-outline",
+      "projects": [
+        {
+          "name": "Is BTC Cheap?",
+          "url": "https://isbtccheap.com",
+          "description": "Índice de 1 a 100 que resume si Bitcoin está barato o caro, con análisis diario del precio hecho con IA y avisos respaldados por backtests.",
+          "image": "/images/proyectos/projects.isbtccheap.png",
+          "techs": ["React", "Python", "pandas", "IA", "Docker"],
+          "caseUrl": "/proyectos/entry/2026/is-btc-cheap-un-indice-para-saber-si-bitcoin-esta-barato-o-caro/",
+          "featured": true
+        },
+        {
+          "name": "Índice de corrupción en España",
+          "url": "https://spaincorruption.jaterli.com",
+          "description": "Mide cuánta corrupción publica la prensa española mes a mes desde 2019: casos y su gravedad, partidos implicados, enfoque de cada medio y comparación con los datos del CGPJ.",
+          "image": "/images/proyectos/projects.spaincorruption.webp",
+          "techs": ["Python", "FastAPI", "PostgreSQL", "React", "IA"],
+          "caseUrl": "/proyectos/entry/2026/indice-de-corrupcion-en-espana-la-corrupcion-que-publica-la-prensa-medida-con-datos-e-ia/",
+          "featured": true
+        },
+        {
+          "name": "VeriThreat",
+          "url": "https://verithreat.jaterli.com",
+          "description": "Plataforma de Threat Intelligence para compartir indicadores de compromiso entre organizaciones, con puntuación de riesgo explicable mediante IA y procedencia registrada en blockchain.",
+          "image": "/images/proyectos/projects.verithreat.webp",
+          "techs": ["Python", "scikit-learn", "Java", "Hyperledger Fabric", "React"],
+          "badge": "En evolución",
+          "caseUrl": "/proyectos/entry/2026/verithreat-plataforma-de-threat-intelligence-con-ia-y-blockchain/"
+        },
+        {
+          "name": "AnGoTest",
+          "url": "https://angotest.com",
+          "description": "Plataforma de tests online con generación de evaluaciones mediante IA, rankings y dashboard de administración.",
+          "image": "/images/proyectos/projects.AnGoTest-proyecto-fin-master.webp",
+          "techs": ["Angular", "Django", "PostgreSQL", "Docker"],
+          "caseUrl": "/proyectos/entry/2026/angotest-plataforma-completa-de-tests-online-con-django-angular-e-ia/"
+        },
+        {
+          "name": "EasyCryptoBuy",
+          "url": "https://easycryptobuy.jaterli.com",
+          "description": "Comercio electrónico con pagos en blockchain, autenticación por firma de wallet y confirmación automática de pagos.",
+          "image": "/images/proyectos/projects.easycryptobuy.jpg",
+          "techs": ["React", "Django", "Web3", "PostgreSQL"],
+          "caseUrl": "/proyectos/entry/2025/comercio-electronico-con-pagos-blockchain/"
+        },
+        {
+          "name": "Translator Management",
+          "url": "https://translator-management.jaterli.com",
+          "description": "Área privada para traductores con homologación de combinaciones de idiomas, búsquedas avanzadas y resultados personalizables.",
+          "image": "/images/blog/blog.translator-management-v2.png",
+          "techs": ["React", "Django", "TypeScript"],
+          "caseUrl": "/blog/posts/2026/06/translator-management-modernizacion-y-nuevas-funcionalidades/"
+        }
+      ]
+    },
+    {
+      "id": "webs",
+      "title": "Webs corporativas",
+      "description": "Webs para empresas reales y para mi propio servicio profesional",
+      "icon": "mdi:web",
+      "projects": [
+        {
+          "name": "Maquetación de Documentos",
+          "url": "https://maquetaciondedocumentos.com",
+          "description": "Web de mi servicio de maquetación profesional de documentos (DTP).",
+          "image": "/images/proyectos/projects.maquetaciondedocumentos.webp",
+          "techs": ["HTML5", "SASS", "JavaScript"],
+          "badge": "Servicio propio",
+          "caseUrl": "/proyectos/entry/2026/maquetacion-de-documentos-landing-profesional-en-html-sass-y-javascript/"
+        },
+        {
+          "name": "Final Translations",
+          "url": "https://www.final-translations.com",
+          "description": "Web corporativa de una empresa de traducción e interpretación, con enfoque SEO.",
+          "image": "/images/proyectos/projects.wordpress.jpg",
+          "techs": ["WordPress", "Elementor", "SEO"],
+          "badge": "Cliente",
+          "caseUrl": "/proyectos/entry/2025/desarrollo-de-web-corporativa-en-wordpress/"
+        },
+        {
+          "name": "Ataciara",
+          "url": "https://ataciara.com",
+          "description": "Web corporativa de una empresa de tasaciones inmobiliarias y servicios complementarios.",
+          "image": "/images/proyectos/projects.wordpress.jpg",
+          "techs": ["WordPress"],
+          "badge": "Cliente",
+          "caseUrl": "/proyectos/entry/2025/pagina-web-para-una-empresa-de-tasaciones-inmobiliarias/"
+        }
+      ]
+    }
+  ]
+}

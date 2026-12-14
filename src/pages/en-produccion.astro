@@ -1,0 +1,302 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { Icon } from "astro-icon/components";
+import liveProjectsData from "../data/liveProjects.json";
+
+const title = "En producción | Proyectos publicados de Jaime TL";
+const description = "Plataformas y webs que he desarrollado y están funcionando en producción: entra, pruébalas y lee cómo las construí.";
+const image = "/images/proyectos/projects.isbtccheap.png";
+
+interface LiveProject {
+  name: string;
+  url: string;
+  description: string;
+  image: string;
+  techs: string[];
+  caseUrl?: string;
+  badge?: string;
+  featured?: boolean;
+}
+
+const groups = liveProjectsData.groups as {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+  projects: LiveProject[];
+}[];
+
+const allProjects = groups.flatMap((g) => g.projects);
+
+// Cartas de la baraja del hero: las plataformas propias, con las destacadas encima (al final)
+const fanCards = [...groups[0].projects].reverse();
+const FAN_SPREAD = 56; // grados entre la primera y la última carta
+const fanAngle = (i: number) =>
+  fanCards.length > 1 ? -FAN_SPREAD / 2 + (FAN_SPREAD * i) / (fanCards.length - 1) : 0;
+
+// Dominio sin protocolo ni "www." para mostrarlo en las tarjetas
+const displayDomain = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image={image}
+  ogType="website"
+  sideBarActiveItemID="en-produccion"
+>
+  <!-- ============================================================
+      CABECERA
+  ============================================================ -->
+  <section
+    class="relative overflow-hidden rounded-2xl border-2 border-base-300 bg-base-200/80 px-4 sm:px-10 py-12 sm:py-16 shadow-md"
+  >
+    <div
+      class="absolute inset-0 opacity-20 pointer-events-none bg-[url('/images/others/hero-pattern.svg')] bg-repeat bg-cover"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-primary/10 blur-3xl pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative flex flex-col md:flex-row items-center gap-8 lg:gap-12">
+      <div class="text-center md:text-left flex-1">
+        <span
+          class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-primary/20 bg-primary/10 text-xs font-semibold text-primary mb-6"
+        >
+          <span class="relative flex h-2 w-2" aria-hidden="true">
+            <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75 animate-ping"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+          </span>
+          {allProjects.length} proyectos funcionando ahora mismo
+        </span>
+
+        <h1
+          class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] mb-4 text-base-content"
+        >
+          Proyectos <span class="text-primary">en producción</span>
+        </h1>
+
+        <p class="text-lg text-base-content/80 leading-relaxed">
+          No son demos ni ejercicios: son plataformas y webs desplegadas que puedes visitar y probar. Junto a cada una encontrarás el artículo donde explico cómo la construí.
+        </p>
+      </div>
+
+      <!-- Baraja abierta con las capturas de las plataformas: giran sobre un punto bajo el borde inferior.
+           Todo escala con --card-w; las proporciones del contenedor ajustan el contorno del abanico (56°, origen al 340%) -->
+      <div
+        class="hidden md:block relative shrink-0 [--card-w:8rem] lg:[--card-w:10rem] w-[calc(var(--card-w)*2.7)] h-[calc(var(--card-w)*1.03)]"
+        aria-hidden="true"
+      >
+        {
+          fanCards.map((project, i) => (
+            <div
+              class="absolute left-1/2 w-(--card-w) ml-[calc(var(--card-w)/-2)] bottom-[calc(var(--card-w)*0.393)] aspect-video overflow-hidden rounded-xl border border-base-300/60 bg-base-100 shadow-lg hover:scale-110 transition-transform"
+              style={`transform: rotate(${fanAngle(i)}deg); transform-origin: 50% 340%; z-index: ${i + 1};`}
+            >
+              <img
+                src={project.image}
+                alt=""
+                class="w-full h-full object-cover object-top"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+      GRUPOS DE PROYECTOS
+  ============================================================ -->
+  {
+    groups.map((group) => {
+      const featured = group.projects.filter((p) => p.featured);
+      const rest = group.projects.filter((p) => !p.featured);
+
+      return (
+        <section id={group.id} class="mt-14">
+          <div class="flex flex-col text-center sm:flex-row sm:text-left items-center gap-3 mb-6">
+            <div class="p-2.5 rounded-xl bg-primary text-primary-content shadow-xs w-fit">
+              <Icon name={group.icon} class="w-6 h-6" />
+            </div>
+            <div>
+              <h2 class="font-heading text-2xl sm:text-3xl font-bold text-base-content">{group.title}</h2>
+              <p class="text-sm sm:text-base text-base-content/70">{group.description}</p>
+            </div>
+          </div>
+
+          {featured.length > 0 && (
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+              {featured.map((project) => (
+                <article class="group flex flex-col rounded-2xl border-2 border-base-300/60 bg-base-200/40 p-4 sm:p-6 hover:border-primary/40 hover:bg-base-200 shadow-md hover:shadow-xl transition-all duration-300">
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener"
+                    class="block overflow-hidden rounded-xl border-2 border-base-300 bg-base-100 mb-5"
+                    tabindex="-1"
+                    aria-hidden="true"
+                  >
+                    <img
+                      src={project.image}
+                      alt=""
+                      class="w-full aspect-video object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+                  <span class="inline-flex w-fit items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary mb-2">
+                    <Icon name="mdi:star-outline" class="w-4 h-4" />
+                    Destacado
+                  </span>
+                  <h3 class="font-heading text-2xl font-bold text-base-content mb-1">{project.name}</h3>
+                  <p class="font-mono text-sm text-base-content/60 mb-3">{displayDomain(project.url)}</p>
+                  <p class="text-base-content/80 leading-relaxed mb-5">{project.description}</p>
+                  <div class="flex flex-wrap gap-1.5 mb-6">
+                    {project.techs.map((tech) => (
+                      <span class="font-mono text-xs px-2 py-0.5 rounded-md bg-base-100 border border-base-300 text-base-content/80 font-medium">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <div class="flex flex-wrap gap-3 mt-auto">
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener"
+                      class="btn btn-primary btn-sm rounded-lg px-5 shadow-xs inline-flex items-center gap-2"
+                    >
+                      <Icon name="mdi:open-in-new" class="w-4 h-4" />
+                      Visitar web
+                    </a>
+                    {project.caseUrl && (
+                      <a
+                        href={project.caseUrl}
+                        class="btn btn-outline btn-sm rounded-lg bg-base-100 border-base-300 inline-flex items-center gap-2"
+                      >
+                        <Icon name="mdi:file-document-outline" class="w-4 h-4 text-primary" />
+                        Leer el caso
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+
+          {rest.length > 0 && (
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {rest.map((project) => (
+                <article class="group flex flex-col rounded-2xl border-2 border-base-300/60 bg-base-200/40 p-4 hover:border-primary/40 hover:bg-base-200 shadow-md hover:shadow-xl transition-all duration-300">
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener"
+                    class="block overflow-hidden rounded-xl border-2 border-base-300 bg-base-100 mb-4"
+                    tabindex="-1"
+                    aria-hidden="true"
+                  >
+                    <img
+                      src={project.image}
+                      alt=""
+                      class="w-full aspect-video object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+                  {project.badge && (
+                    <span class="inline-flex w-fit text-xs font-bold uppercase tracking-wider text-primary mb-2">
+                      {project.badge}
+                    </span>
+                  )}
+                  <h3 class="font-heading text-xl font-bold text-base-content mb-1">{project.name}</h3>
+                  <p class="font-mono text-sm text-base-content/60 mb-3">{displayDomain(project.url)}</p>
+                  <p class="text-sm text-base-content/80 leading-relaxed mb-4">{project.description}</p>
+                  <div class="flex flex-wrap gap-1.5 mb-5">
+                    {project.techs.map((tech) => (
+                      <span class="font-mono text-xs px-2 py-0.5 rounded-md bg-base-100 border border-base-300 text-base-content/80 font-medium">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <div class="flex flex-wrap gap-2 mt-auto">
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener"
+                      class="btn btn-primary btn-sm rounded-lg px-4 shadow-xs inline-flex items-center gap-2"
+                    >
+                      <Icon name="mdi:open-in-new" class="w-4 h-4" />
+                      Visitar web
+                    </a>
+                    {project.caseUrl && (
+                      <a
+                        href={project.caseUrl}
+                        class="btn btn-outline btn-sm rounded-lg bg-base-100 border-base-300 inline-flex items-center gap-2"
+                      >
+                        <Icon name="mdi:file-document-outline" class="w-4 h-4 text-primary" />
+                        Leer el caso
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+      );
+    })
+  }
+
+  <!-- ============================================================
+      CTA FINAL
+  ============================================================ -->
+  <section class="mt-16 rounded-2xl border-2 border-base-300 bg-base-200/80 px-4 sm:px-10 py-10 text-center shadow-md">
+    <h2 class="font-heading text-2xl sm:text-3xl font-bold text-base-content mb-3">¿Quieres ver cómo están hechos?</h2>
+    <p class="text-base-content/80 leading-relaxed max-w-2xl mx-auto mb-6">
+      En la sección de proyectos explico la arquitectura, las decisiones técnicas y lo que he aprendido en cada uno.
+    </p>
+    <div class="flex flex-wrap gap-3 justify-center">
+      <a
+        href="/proyectos/"
+        class="btn btn-primary rounded-lg px-6 shadow-sm hover:shadow-md transition-all inline-flex items-center gap-2"
+      >
+        <Icon name="mdi:folder-outline" class="w-5 h-5" />
+        Ver Proyectos
+      </a>
+      <a
+        href="/contacto/"
+        class="btn btn-outline rounded-lg bg-base-100 hover:bg-base-200 border-base-300 transition-colors inline-flex items-center gap-2"
+      >
+        <Icon name="mdi:email-outline" class="w-5 h-5 text-primary" />
+        Contactar
+      </a>
+    </div>
+  </section>
+
+  <!-- JSON-LD: listado de las aplicaciones publicadas -->
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "Proyectos en producción de Jaime TL",
+      url: "https://jaterli.com/en-produccion/",
+      itemListElement: allProjects.map((project, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "WebSite",
+          name: project.name,
+          url: project.url,
+          description: project.description,
+          creator: { "@type": "Person", name: "Jaime TL", url: "https://jaterli.com" },
+        },
+      })),
+    })}
+  />
+</BaseLayout>
