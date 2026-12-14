@@ -1,6 +1,12 @@
 {
   "tasks": [       
     {
+      "description": "Auditoría de seguridad y rediseño de EasyCryptoBuy",
+      "details": "Corregí dos fallos críticos en la verificación de pagos, los permisos, el registro de wallets, el rate limiting y la reserva de stock, con 54 tests. Además, rediseñé la interfaz, añadí una landing page y las páginas legales, y preparé un script de despliegue.",
+      "startDay": "2026-12-13",
+      "endDay": "2026-12-14"
+    },
+    {
       "description": "Renovación completa de mi web personal (Jaterli)",
       "details": "La he dado un toque completamente distinto al anterior, mucho más profesional y atractivo.",
       "startDay": "2026-09-24",

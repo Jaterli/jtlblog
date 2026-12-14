@@ -44,8 +44,8 @@
         {
           "name": "EasyCryptoBuy",
           "url": "https://easycryptobuy.jaterli.com",
-          "description": "Comercio electrónico con pagos en blockchain, autenticación por firma de wallet y confirmación automática de pagos.",
-          "image": "/images/proyectos/projects.easycryptobuy.jpg",
+          "description": "Tienda demo con pagos en criptomonedas verificados on-chain, autenticación por firma de wallet y seguridad en todas las capas.",
+          "image": "/images/proyectos/projects.easycryptobuy_v3.webp",
           "techs": ["React", "Django", "Web3", "PostgreSQL"],
           "caseUrl": "/proyectos/entry/2025/comercio-electronico-con-pagos-blockchain/"
         },

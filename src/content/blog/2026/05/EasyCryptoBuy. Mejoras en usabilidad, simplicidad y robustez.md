@@ -21,11 +21,13 @@ jsonLd:
       "image": "https://jaterli.com/images/blog/blog.easycryptobuy_v2.webp",
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://jaterli.com/blog/posts/2026/05/easycryptobuy-mejoras-usabilidad-simplicidad-robustez"
+        "@id": "https://jaterli.com/blog/posts/2026/05/easycryptobuy-mejoras-en-usabilidad-simplicidad-y-robustez/"
       }
     }
   ]
 ---
+
+> **Actualización (diciembre de 2026):** una auditoría de seguridad posterior encontró que la confirmación de pagos que describo aquí no comprobaba el importe ni el destino de la transacción: un pedido podía quedar confirmado sin pagar su importe. Ya está corregido; lo cuento en **[EasyCryptoBuy: auditoría de seguridad y verificación real de los pagos](/blog/posts/2026/12/easycryptobuy-auditoria-de-seguridad-y-verificacion-real-de-los-pagos/)**.
 
 ## Introducción
 
