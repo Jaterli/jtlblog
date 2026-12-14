@@ -2,41 +2,84 @@
 import BaseLayout from "@layouts/BaseLayout.astro";
 import HorizontalCard from "@components/HorizontalCard.astro";
 import { Icon } from "astro-icon/components";
-import { getCollection } from "astro:content";
-import { getPostUrl } from "@lib/getPostUrl";
 import { pageUrl, getPageNumbers, withTrailingSlash } from "@lib/pagination";
+import {
+  getFeed,
+  filterFeed,
+  FEED_FILTERS,
+  FEED_PAGE_SIZE,
+  KIND_LABELS,
+  type FeedFilter,
+  type FeedItem,
+} from "@lib/feed";
 
-export async function getStaticPaths({ paginate }: { paginate: any }) {
-  const posts = await getCollection("blog");
-  posts.sort((a: any, b: any) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-  return paginate(posts, { pageSize: 9 });
+// Paginación manual: cada filtro tiene sus propias páginas (/blog/, /blog/2/, /blog/proyectos/, /blog/proyectos/2/...)
+export async function getStaticPaths() {
+  const feed = await getFeed();
+  const counts = Object.fromEntries(
+    FEED_FILTERS.map((filter) => [filter.slug, filterFeed(feed, filter).length])
+  );
+
+  return FEED_FILTERS.flatMap((filter) => {
+    const items = filterFeed(feed, filter);
+    const basePath = filter.slug ? `/blog/${filter.slug}` : "/blog";
+    const lastPage = Math.max(1, Math.ceil(items.length / FEED_PAGE_SIZE));
+
+    return Array.from({ length: lastPage }, (_, i) => {
+      const n = i + 1;
+      const start = i * FEED_PAGE_SIZE;
+      const data = items.slice(start, start + FEED_PAGE_SIZE);
+      const path = [filter.slug, n > 1 ? String(n) : ""].filter(Boolean).join("/");
+
+      return {
+        params: { page: path || undefined },
+        props: {
+          filter,
+          counts,
+          basePath,
+          page: {
+            data,
+            start,
+            end: start + data.length - 1,
+            total: items.length,
+            currentPage: n,
+            lastPage,
+            url: {
+              prev: n > 1 ? pageUrl(n - 1, basePath) : undefined,
+              next: n < lastPage ? pageUrl(n + 1, basePath) : undefined,
+            },
+          },
+        },
+      };
+    });
+  });
 }
 
 interface Props {
+  filter: FeedFilter;
+  counts: Record<string, number>;
+  basePath: string;
   page: {
-    data: any[];
+    data: FeedItem[];
     start: number;
     end: number;
     total: number;
     currentPage: number;
-    size: number;
     lastPage: number;
     url: {
-      current: string;
       prev: string | undefined;
       next: string | undefined;
     };
   };
 }
 
-const { page } = Astro.props;
-const title = "Blog de Desarrollo Web, IA y Blockchain";
+const { filter, counts, basePath, page } = Astro.props;
+const title = filter.slug
+  ? `Blog: ${filter.label} | Desarrollo Web, IA y Blockchain`
+  : "Blog de Desarrollo Web, IA y Blockchain";
 const description =
-  "Experiencias en desarrollo web full stack, agentes de IA, blockchain, tutoriales prácticos, certificaciones y reflexiones sobre tecnología.";
+  "Casos de proyecto, artículos, prácticas y certificaciones sobre desarrollo web full stack, agentes de IA, blockchain y tecnología.";
 const image = "/images/others/og-default.jpg";
-
-const currentPath = page.url.current.replace(/\/$/, "") || "/";
-const basePath = currentPath.replace(/\/\d+$/, "") || "/";
 
 const pageNumbers =
   page.lastPage > 1 ? getPageNumbers(page.currentPage, page.lastPage) : [];
@@ -81,10 +124,10 @@ const pageNumbers =
         </h1>
 
         <p class="text-lg text-base-content/70 leading-relaxed mb-6">
-          Espacio donde comparto experiencias en <strong class="text-base-content">Desarrollo Full Stack</strong>,
-          integración de <strong class="text-base-content">Agentes de Inteligencia Artificial</strong>,
-          soluciones en <strong class="text-base-content">Web3 & Blockchain</strong>, certificaciones técnicas,
-          tutoriales y reflexiones sobre la comunicación y las <strong class="text-base-content">Soft Skills</strong>.
+          Todo lo que publico en un solo sitio: <strong class="text-base-content">casos de proyecto</strong> donde explico
+          cómo construyo mis plataformas, artículos sobre <strong class="text-base-content">Desarrollo Full Stack</strong>,
+          <strong class="text-base-content">Inteligencia Artificial</strong> y <strong class="text-base-content">Web3</strong>,
+          prácticas de formación y certificaciones técnicas.
         </p>
 
         <!-- Botones de Acción (CTA) -->
@@ -179,11 +222,39 @@ const pageNumbers =
   </section>
 
   <!-- ============================================================
+       FILTROS POR TIPO DE PUBLICACIÓN
+  ============================================================ -->
+  <nav class="pt-[6rem] mt-[-3rem]" id="blog-posts" aria-label="Filtrar publicaciones">
+    <ul class="flex flex-wrap gap-2 justify-center md:justify-start">
+      {FEED_FILTERS.map((f) => {
+        const active = f.slug === filter.slug;
+        return (
+          <li>
+            <a
+              href={pageUrl(1, f.slug ? `/blog/${f.slug}` : "/blog") + "#blog-posts"}
+              aria-current={active ? "page" : undefined}
+              class={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border text-sm font-medium transition-colors ${
+                active
+                  ? "border-primary bg-primary text-primary-content shadow-sm"
+                  : "border-base-300/60 bg-base-200/40 text-base-content/70 hover:bg-base-200 hover:border-primary/40 hover:text-primary"
+              }`}
+            >
+              <Icon name={f.icon} class="w-4 h-4" />
+              {f.label}
+              <span class={`font-mono text-xs ${active ? "opacity-80" : "text-base-content/50"}`}>{counts[f.slug]}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+
+  <!-- ============================================================
        CONTADOR DE RESULTADOS REVISADO
   ============================================================ -->
   {
     page.total > 0 && (
-      <div class="pt-[6rem] mt-[-3rem] flex items-center justify-between text-sm text-base-content/60" id="blog-posts">
+      <div class="mt-6 flex items-center justify-between text-sm text-base-content/60">
         <p>
           Mostrando del <strong class="text-base-content">{page.start + 1}</strong> al{" "}
           <strong class="text-base-content">{page.end + 1}</strong> de{" "}
@@ -215,16 +286,17 @@ const pageNumbers =
         </p>
       </div>
     ) : (
-      <section class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6" id="blog-posts">
-        {page.data.map((post) => (
+      <section class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+        {page.data.map((item) => (
           <HorizontalCard
-            title={post.data.title}
-            heroImage={post.data.heroImage}
-            description={post.data.description}
-            badge={post.data.badge}
-            pubDate={post.data.pubDate}
-            tags={post.data.tags}
-            url={getPostUrl(post.id)}
+            title={item.title}
+            heroImage={item.heroImage}
+            description={item.description}
+            badge={item.badge}
+            pubDate={item.pubDate}
+            tags={item.tags}
+            url={item.url}
+            kind={KIND_LABELS[item.kind]}
             target="_self"
           />
         ))}

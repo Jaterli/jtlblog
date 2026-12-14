@@ -3,7 +3,7 @@ title: "GlowQueen: Header Hero responsive para SPA & Beauty"
 description: "Desarrollo de un header-hero con menú de navegación sticky, dropdown interactivo y menú hamburguesa responsive. Implementación con SASS, arquitectura modular y JavaScript."
 pubDate: "2026-03-09"
 heroImage: "/images/proyectos/projects.glowqueen.webp"
-tags: [HTML5, CSS3, SASS, JavaScript, Figma, Diseño Web, Responsive Design, UX]
+tags: [Práctica, HTML5, CSS3, SASS, JavaScript, Figma, Diseño Web, Responsive Design, UX]
 jsonLd:
   "@context": "https://schema.org"
   "@type": "SoftwareApplication"

@@ -3,7 +3,7 @@ title: "Adam Keyes Mini-portfolio responsive con validación de formulario"
 description: "Desarrollo de un mini-portafolio personal con diseño mobile-first, grid de proyectos con efectos hover, sección de habilidades y formulario de contacto con validación visual en tiempo real."
 pubDate: "2026-03-23"
 heroImage: "/images/proyectos/projects.portfolio-1.webp"
-tags: [HTML5, CSS3, SASS, JavaScript, Figma, Responsive Design, Mobile First, CSS Grid, Form Validation]
+tags: [Práctica, HTML5, CSS3, SASS, JavaScript, Figma, Responsive Design, Mobile First, CSS Grid, Form Validation]
 jsonLd:
   "@context": "https://schema.org"
   "@type": "SoftwareApplication"

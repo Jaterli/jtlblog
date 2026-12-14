@@ -3,7 +3,8 @@ import { Icon } from "astro-icon/components";
 import { Image } from "astro:assets";
 import dayjs from "dayjs";
 
-const { title, heroImage, description, badge, pubDate, tags, url } = Astro.props;
+// kind: etiqueta opcional del tipo de publicación ({ label, icon }), p. ej. "Caso de proyecto"
+const { title, heroImage, description, badge, pubDate, tags, url, kind } = Astro.props;
 const dateObj = dayjs(pubDate);
 const displayDate = dateObj.format("DD/MM/YYYY");
 ---
@@ -27,11 +28,17 @@ const displayDate = dateObj.format("DD/MM/YYYY");
 
   <div class="flex flex-col grow p-4 sm:p-6">
     <!-- Metadatos: fecha + badge -->
-    <div class="flex items-center gap-2 mb-3 text-sm">
+    <div class="flex flex-wrap items-center gap-2 mb-3 text-sm">
       <span class="flex items-center gap-1.5 text-xs font-mono text-base-content/60">
         <Icon name="mdi:calendar-month-outline" class="w-4 h-4 text-primary" />
         <time>{displayDate}</time>
       </span>
+      {kind && (
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-base-300 bg-base-100 text-xs font-medium text-base-content/80">
+          <Icon name={kind.icon} class="w-3.5 h-3.5 text-primary" />
+          {kind.label}
+        </span>
+      )}
       {badge && (
         <span class="px-2 py-0.5 rounded bg-primary/30 border border-primary/40 text-xs font-mono text-base-content/70 font-medium">
           {badge}

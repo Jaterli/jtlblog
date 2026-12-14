@@ -3,7 +3,7 @@ title: "Mini Conquer Blocks: Sitio web para academia de tecnología"
 description: "Desarrollo de un sitio web de 12 páginas para una academia de tecnología, con menú hamburguesa, formularios, blog, cursos y diseño responsive mobile-first."
 pubDate: "2026-03-30"
 heroImage: "/images/proyectos/projects.conquer-blocks.webp"
-tags: [HTML5, CSS3, SASS, JavaScript, Responsive Design, Mobile First, Formularios, SEO]
+tags: [Práctica, HTML5, CSS3, SASS, JavaScript, Responsive Design, Mobile First, Formularios, SEO]
 jsonLd:
   "@context": "https://schema.org"
   "@type": "SoftwareApplication"

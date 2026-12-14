@@ -3,7 +3,7 @@ title: "9 aplicaciones interactivas en Javascript para practicar DOM y eventos"
 description: "Colección de 9 ejercicios prácticos de JavaScript: cambiador de color, contador de clics, lista dinámica, filtro en tiempo real, calculadora, temporizador, generador de contraseñas, contador de texto y lista de tareas con LocalStorage."
 pubDate: "2026-04-06"
 heroImage: "/images/proyectos/projects.js-ejercicios1.png"
-tags: [JavaScript, DOM, Eventos, LocalStorage, CSS3, HTML5, Responsive, Mobile First]
+tags: [Práctica, JavaScript, DOM, Eventos, LocalStorage, CSS3, HTML5, Responsive, Mobile First]
 jsonLd:
   "@context": "https://schema.org"
   "@type": "SoftwareApplication"

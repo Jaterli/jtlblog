@@ -3,7 +3,7 @@ title: "Rick and Morty Explorer: Migración de JavaScript Vanilla a React"
 description: "Migración completa de una aplicación SPA que consume la API de Rick and Morty desde JavaScript puro a React, implementando custom hooks, Context API, sistema de caché con Axios, persistencia de favoritos y navegación bidireccional entre personajes y episodios."
 pubDate: "2026-04-23"
 heroImage: "/images/proyectos/projects.react-rickandmorty-explorer.webp"
-tags: [React, JavaScript, Hooks, Context API, API REST, Axios, LocalStorage, CSS3, HTML5, Responsive]
+tags: [Práctica, React, JavaScript, Hooks, Context API, API REST, Axios, LocalStorage, CSS3, HTML5, Responsive]
 jsonLd:
   "@context": "https://schema.org"
   "@type": "SoftwareApplication"
@@ -12,7 +12,7 @@ jsonLd:
   "operatingSystem": "Web"
   "description": "Aplicación web SPA desarrollada con React que consume la API de Rick and Morty. Incluye exploración de personajes y episodios, búsqueda en tiempo real, filtros combinados, sistema de favoritos con persistencia LocalStorage, vista detallada con modales y navegación bidireccional."
   "image": "https://jaterli.com/images/proyectos/projects.react-rickandmorty-explorer.webp"
-  "url": "https://jaterli.com/proyectos/entry/2026/rick-and-morty-explorer-migracion-de-javascript-vanilla-a-react/"
+  "url": "https://jaterli.com/blog/posts/2026/04/rick-and-morty-explorer-migracion-de-javascript-vanilla-a-react/"
   "author": {
     "@type": "Person",
     "name": "Jaterli"

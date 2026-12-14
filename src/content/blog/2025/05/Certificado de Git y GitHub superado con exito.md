@@ -5,7 +5,7 @@ description: "Hoy he obtenido el certificado de Git y GitHub a través de Conque
 pubDate: "2025-04-15"
 heroImage: "/images/blog/blog.GitHub.webp"
 category: "Tutoriales"
-tags: [Git, GitHub]
+tags: [Certificado, Git, GitHub]
 jsonLd:
     "@context": "https://schema.org"
     "@graph": [

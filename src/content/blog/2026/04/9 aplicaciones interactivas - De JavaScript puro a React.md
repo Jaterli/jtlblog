@@ -3,7 +3,7 @@ title: "Migración de 9 aplicaciones interactivas de JavaScript a React"
 description: "Migración completa de 9 aplicaciones interactivas de JavaScript puro a React, demostrando el uso de Hooks (useState, useEffect, useRef), React Router, LocalStorage y buenas prácticas de accesibilidad y diseño responsive."
 pubDate: "2026-04-21"
 heroImage: "/images/proyectos/projects.react-ejercicios-1.png"
-tags: [React, JavaScript, Hooks, React Router, LocalStorage, CSS3, HTML5, Responsive, Accesibilidad]
+tags: [Práctica, React, JavaScript, Hooks, React Router, LocalStorage, CSS3, HTML5, Responsive, Accesibilidad]
 jsonLd:
   "@context": "https://schema.org"
   "@type": "SoftwareApplication"

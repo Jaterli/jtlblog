@@ -3,7 +3,7 @@ title: "Rick and Morty Explorer: Aplicación web con JavaScript, API REST y Loca
 description: "Desarrollo completo de una SPA que consume la API de Rick and Morty con sistema de favoritos persistente, búsqueda en tiempo real, filtros combinados y vista detallada de personajes y episodios."
 pubDate: "2026-04-12"
 heroImage: "/images/proyectos/projects.rickandmorty-explorer.webp"
-tags: [JavaScript, API REST, LocalStorage, CSS3, HTML5, Responsive]
+tags: [Práctica, JavaScript, API REST, LocalStorage, CSS3, HTML5, Responsive]
 jsonLd:
   "@context": "https://schema.org"
   "@type": "SoftwareApplication"
